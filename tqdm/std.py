@@ -589,7 +589,7 @@ class tqdm(Comparable):
         # Build worker count display if provided via extra_kwargs
         workers = extra_kwargs.pop('workers', None)
         workers_str = f', {workers}w' if workers else ''
-        r_bar = f'| {n_fmt}/{total_fmt} [{elapsed_str}<{remaining_str},{rate_fmt}{postfix}{workers_str}]'
+        r_bar = f'| {n_fmt}/{total_fmt} [{elapsed_str}<{remaining_str}, {rate_fmt}{postfix}{workers_str}]'
 
         # Custom bar formatting
         # Populate a dict with all available progress indicators
