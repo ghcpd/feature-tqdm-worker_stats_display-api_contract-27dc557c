@@ -1,0 +1,58 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_feature-tqdm-worker_stats_display-api_contract-27dc557c_gpt-5.4_ppvyypux/repo  (read & edit files here)
+- Docker container: bugbash-f634b342  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Progress bar formatting broken after upgrading to latest version
+
+Hi, I just updated tqdm to the latest version and noticed the progress bar output looks slightly different from before. There's a missing space in the display that makes it look a bit cramped and harder to read.
+
+Previously the progress bar would show something like:
+```
+  0%|          | 0/1000 [00:13<?, ?it/s]
+```
+
+But now it's showing:
+```
+  0%|          | 0/1000 [00:13<?,?it/s]
+```
+
+Notice the space after the comma before the rate is gone. It used to be `<?, ?it/s` but now it's `<?,?it/s`. This happens in all my scripts that use tqdm — both simple loops and when using it with concurrent processing.
+
+I'm running Python 3.8 on Ubuntu. I'm not sure if this is related to some terminal encoding issue on my end or maybe a dependency changed something? I've tried different terminals (gnome-terminal and VS Code integrated terminal) and see the same thing.
+
+This is causing problems because I have some log parsing scripts that parse tqdm's output and they expect the old format with the space. Also it just looks off visually — the rate and the remaining time are jammed together now.
+
+Is this an intentional change or a regression? I couldn't find anything in the changelog about formatting changes.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-f634b342 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-tqdm-worker_stats_display-api_contract-27dc557c_gpt-5.4_ppvyypux/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-f634b342 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_disabled_repr tests/tests_tqdm.py::test_disabled_reset tests/tests_tqdm.py::test_disabled_unpause tests/tests_tqdm.py::test_format_meter tests/tests_tqdm.py::test_postfix tests/tests_tqdm.py::test_repr -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-tqdm-worker_stats_display-api_contract-27dc557c_gpt-5.4_ppvyypux/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-tqdm-worker_stats_display-api_contract-27dc557c_gpt-5.4_ppvyypux/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-f634b342 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_disabled_repr tests/tests_tqdm.py::test_disabled_reset tests/tests_tqdm.py::test_disabled_unpause tests/tests_tqdm.py::test_format_meter tests/tests_tqdm.py::test_postfix tests/tests_tqdm.py::test_repr -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-tqdm-worker_stats_display-api_contract-27dc557c_gpt-5.4_ppvyypux/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
